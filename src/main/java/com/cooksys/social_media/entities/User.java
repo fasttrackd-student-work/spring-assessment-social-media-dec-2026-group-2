@@ -15,7 +15,6 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -24,7 +23,8 @@ import lombok.ToString;
 @Table(name = "user_table")
 @Entity
 @NoArgsConstructor
-@Data
+@Getter
+@Setter
 public class User {
     
     @Id
