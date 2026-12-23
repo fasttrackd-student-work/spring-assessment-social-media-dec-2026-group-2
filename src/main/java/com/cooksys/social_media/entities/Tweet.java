@@ -1,14 +1,15 @@
-package com.cooksys.social-media.entities;
+package com.cooksys.social_media.entities;
 
 import java.util.List;
 import java.util.ArrayList;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistance.JoinColumn;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Column;
 
 import lombok.Getter;
@@ -16,8 +17,6 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 import java.sql.Timestamp;
-import java.sql.Varchar;
-
 
 @Entity
 @NoArgsConstructor
@@ -27,12 +26,11 @@ public class Tweet {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private long id;
+  private Long id;
   
-  @ManyToOne
-  @JoinColumn
-  @Column(nullable = false)
-  private integer author;
+//  @ManyToOne
+//  @JoinColumn
+//  private User author;
 
   @Column(nullable = false)
   private Timestamp posted;
@@ -40,19 +38,19 @@ public class Tweet {
   private boolean deleted = false;
 
   // Can be null
-  private Varchar content;
+  private String content;
 
   // Can be null
   @ManyToOne
   @JoinColumn
-  private integer inReplyTo;
+  private Tweet inReplyTo;
 
   // Can be null
   @ManyToOne
   @JoinColumn
-  private integer repostOf;
+  private Tweet repostOf;
 
-  @ManyToMany(mappedBy = "tweets")
+/*  @ManyToMany(mappedBy = "tweets")
   private List<Hashtag> Hashtags = new ArrayList<>();
 
   @OneToMany(mappedBy = "likedTweets")
@@ -60,4 +58,5 @@ public class Tweet {
 
   @OneToMany(mappedBy = "mentions")
   private List<Mention> mentions = new ArrayList();
+*/
 }
