@@ -1,4 +1,4 @@
-package.com.cooksys.social-media.model;
+package com.cooksys.social_media.model;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,15 +9,15 @@ import java.sql.Timestamp;
 @Data
 public class TweetResponseDto {
   
-  private integer id;
+  private int id;
 
-  private UserResponseDto author;
+//  private UserResponseDto author;
 
   private Timestamp posted;
 
   private String content;
 
-  private TweetResponseDto inReplyTo;
+//  private TweetResponseDto inReplyTo;
 
-  private TweetResponseDto repostOf;
+//  private TweetResponseDto repostOf;
 }
