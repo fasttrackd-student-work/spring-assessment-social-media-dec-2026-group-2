@@ -1,5 +1,7 @@
 package com.cooksys.social_media.mappers;
 
+import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -13,5 +15,7 @@ public interface HashtagMapper {
     
     @Mapping(target = "id", ignore = true)
     Hashtag dtoToEntity(HashtagDto hashtagDto);
+
+    List<HashtagDto> entitiesToDtos(List<Hashtag> hashtags);
 
 }
