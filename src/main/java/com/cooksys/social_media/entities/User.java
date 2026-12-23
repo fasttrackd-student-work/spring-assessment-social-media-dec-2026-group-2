@@ -1,6 +1,6 @@
 package com.cooksys.social_media.entities;
 
-import java.time.Instant;
+import java.sql.Timestamp;
 import java.util.Set;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -40,7 +40,7 @@ public class User {
     private boolean deleted = false;
 
     @CreationTimestamp
-    private Instant joined;
+    private Timestamp joined;
 
     //Commenting out the fields that depend on Tweet Entity
     // @OneToMany(mappedBy = "author")
