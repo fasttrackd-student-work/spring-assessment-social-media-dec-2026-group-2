@@ -10,7 +10,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToMany;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
@@ -33,8 +33,7 @@ public class Hashtag {
     @CreationTimestamp
     private Timestamp lastUsed;
 
-    /*@OneToMany(mappedBy = "hashtag") //Depends on Tweet entity
+    @ManyToMany(mappedBy = "hashtag")
     @ToString.Exclude
     private Set<Tweet> tweets;
-    */
 }
