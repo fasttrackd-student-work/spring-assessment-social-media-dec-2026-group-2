@@ -43,12 +43,12 @@ public class Tweet {
   private String content;
 
   // Can be null
-  @ManyToOne
+  @OneToMany
   @JoinColumn
   private Tweet inReplyTo;
 
   // Can be null
-  @ManyToOne
+  @OneToMany
   @JoinColumn
   private Tweet repostOf;
 
@@ -58,12 +58,18 @@ public class Tweet {
     joinColumns = @JoinColumn(name = "tweet_id"),
     inverseJoinColumns = @JoinColumn(name = "hashtag_id")
   )
+
   private List<Hashtag> hashtags = new ArrayList<>();
 
   @ManyToMany(mappedBy = "likedTweets")
   private List<User> likes = new ArrayList<>();
 
-  @ManyToMany(mappedBy = "mentions")
+  @ManyToMany()
+  @JoinTable(
+    name = "user_mentions",
+    joinColumns = @JoinColumn(name = "tweet_id"),
+    inverseJoinColumns = @JoinColumn(name = "user_id")
+  )
   private List<User> mentions = new ArrayList();
 
 }
