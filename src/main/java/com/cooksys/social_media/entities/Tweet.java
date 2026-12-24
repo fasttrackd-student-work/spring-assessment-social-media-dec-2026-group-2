@@ -57,6 +57,7 @@ public class Tweet {
     name = "tweet_hashtags",
     joinColumns = @JoinColumn(name = "tweet_id"),
     inverseJoinColumns = @JoinColumn(name = "hashtag_id")
+  )
   private List<Hashtag> Hashtags = new ArrayList<>();
 
   @ManyToMany(mappedBy = "likedTweets")
