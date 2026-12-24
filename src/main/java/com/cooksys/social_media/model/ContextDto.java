@@ -3,10 +3,10 @@ package com.cooksys.social_media.model;
 import java.util.List;
 
 import lombok.Data;
-import lombok.NoArgsContstructor;
+import lombok.NoArgsConstructor;
 
 @Data
-@NoArgsContstructor
+@NoArgsConstructor
 public class ContextDto {
   
   TweetResponseDto target;

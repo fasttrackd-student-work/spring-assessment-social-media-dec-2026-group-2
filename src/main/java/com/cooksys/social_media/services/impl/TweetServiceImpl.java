@@ -1,5 +1,7 @@
 package com.cooksys.social_media.services.impl;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.cooksys.social_media.entities.Tweet;
@@ -8,6 +10,8 @@ import com.cooksys.social_media.model.TweetRequestDto;
 import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.model.CredentialsDto;
+import com.cooksys.social_media.model.HashtagDto;
+import com.cooksys.social_media.model.ContextDto;
 import com.cooksys.social_media.repositories.TweetRepository;
 import com.cooksys.social_media.services.TweetService;
 
@@ -22,7 +26,7 @@ public class TweetServiceImpl implements TweetService {
   private final TweetMapper tweetMapper;
 
   @Override
-  public List<TweetResponseDto> listTweets() {
+  public List<TweetResponseDto> listAllTweets() {
     throw new UnsupportedOperationException("TODO");
   }
 

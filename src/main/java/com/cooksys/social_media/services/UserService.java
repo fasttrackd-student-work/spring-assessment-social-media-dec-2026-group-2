@@ -2,8 +2,8 @@ package com.cooksys.social_media.services;
 
 import java.util.List;
 
-import com.cooksys.social_media.entities.User;
 import com.cooksys.social_media.model.CredentialsDto;
+import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserResponseDto;
 
 public interface UserService {
@@ -23,12 +23,11 @@ public interface UserService {
 
     void unfollowUser(String username, CredentialsDto credentialsDto);
 
-    // will uncomment when TweetResponseDto is added
-    // List<TweetResponseDto> getFeed(String username);
+    List<TweetResponseDto> getFeed(String username);
 
-    // List<TweetResponseDto> getTweets(String username);
+    List<TweetResponseDto> getTweets(String username);
 
-    // List<TweetResponseDto> getMentions(String username);
+    List<TweetResponseDto> getMentions(String username);
 
     List<UserResponseDto> getFollowers(String username);
 

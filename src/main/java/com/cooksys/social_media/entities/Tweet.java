@@ -28,9 +28,9 @@ public class Tweet {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
   
-//  @ManyToOne
-//  @JoinColumn
-//  private User author;
+  @ManyToOne
+  @JoinColumn
+  private User author;
 
   @Column(nullable = false)
   private Timestamp posted;
@@ -50,7 +50,7 @@ public class Tweet {
   @JoinColumn
   private Tweet repostOf;
 
-/*  @ManyToMany(mappedBy = "tweets")
+  @ManyToMany(mappedBy = "tweets")
   private List<Hashtag> Hashtags = new ArrayList<>();
 
   @OneToMany(mappedBy = "likedTweets")
@@ -58,5 +58,5 @@ public class Tweet {
 
   @OneToMany(mappedBy = "mentions")
   private List<Mention> mentions = new ArrayList();
-*/
+
 }

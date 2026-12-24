@@ -42,22 +42,21 @@ public class User {
     @CreationTimestamp
     private Timestamp joined;
 
-    //Commenting out the fields that depend on Tweet Entity
-    // @OneToMany(mappedBy = "author")
-    // @ToString.Exclude
-    // private Set<Tweet> tweets;
+    @OneToMany(mappedBy = "author")
+    @ToString.Exclude
+    private Set<Tweet> tweets;
 
-    // @ManyToMany
-    // @JoinTable(
-    //     name = "user_likes",
-    //     joinColumns = @JoinColumn(name = "user_id"),
-    //     inverseJoinColumns = @JoinColumn(name = "tweet_id")
-    // )
-    // @ToString.Exclude
-    // private Set<Tweet> likedTweets;
+    @ManyToMany
+    @JoinTable(
+        name = "user_likes",
+        joinColumns = @JoinColumn(name = "user_id"),
+        inverseJoinColumns = @JoinColumn(name = "tweet_id")
+    )
+    @ToString.Exclude
+    private Set<Tweet> likedTweets;
 
-    // @ManyToMany(mappedBy = "mentionedUsers")
-    // private Set<Tweet> mentions;
+    @ManyToMany(mappedBy = "mentionedUsers")
+    private Set<Tweet> mentions;
 
     @ManyToMany
     @JoinTable(
