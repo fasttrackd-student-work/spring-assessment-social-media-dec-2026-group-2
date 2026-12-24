@@ -2,7 +2,6 @@ package com.cooksys.social_media.services;
 
 import java.util.List;
 
-import com.cooksys.social_media.entities.User;
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserResponseDto;
