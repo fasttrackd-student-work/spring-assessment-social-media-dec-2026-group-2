@@ -55,7 +55,7 @@ public class User {
     @ToString.Exclude
     private Set<Tweet> likedTweets;
 
-    @ManyToMany(mappedBy = "mentionedUsers")
+    @ManyToMany(mappedBy = "mentions")
     private Set<Tweet> mentions;
 
     @ManyToMany
