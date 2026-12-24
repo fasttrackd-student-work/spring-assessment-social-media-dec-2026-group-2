@@ -52,7 +52,7 @@ public class Tweet {
   @JoinColumn
   private Tweet repostOf;
 
-  @ManyToMany(mappedBy = "tweets")
+  @ManyToMany()
   @JoinTable(
     name = "tweet_hashtags",
     joinColumns = @JoinColumn(name = "tweet_id"),
