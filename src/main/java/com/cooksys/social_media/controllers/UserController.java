@@ -1,0 +1,98 @@
+package com.cooksys.social_media.controllers;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.cooksys.social_media.model.CredentialsDto;
+import com.cooksys.social_media.model.UserResponseDto;
+import com.cooksys.social_media.services.UserService;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("users")
+@RequiredArgsConstructor
+public class UserController {
+
+    private final UserService userService;
+
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public List<UserResponseDto> getUsers(){
+        return userService.getUsers();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponseDto createUser(UserResponseDto userResponseDto){
+        return userService.createUser(userResponseDto);
+    }
+
+    @GetMapping("/@{username}")
+    @ResponseStatus(HttpStatus.OK)
+    public UserResponseDto getUser(@PathVariable String username){
+        return userService.getUser(username);
+    }
+
+    //Only the profile fields sent are changed: an empty profile changes nothing
+    @PatchMapping("/@{username}")
+    @ResponseStatus(HttpStatus.OK)
+    public UserResponseDto updateUser(@PathVariable String username, UserResponseDto userResponseDto){
+        return userService.updateUser(username, userResponseDto);
+    }
+
+    @DeleteMapping("/@{username}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public UserResponseDto deleteUser(@PathVariable String username, CredentialsDto credentialsDto){
+        return userService.deleteUser(username, credentialsDto);
+    }
+
+    @PostMapping("/@{username}/follow")
+    @ResponseStatus(HttpStatus.OK)
+    public void followUser(@PathVariable String username, CredentialsDto credentialsDto){
+        userService.followUser(username, credentialsDto);
+    }
+
+    @PostMapping("/@{username}/unfollow")
+    @ResponseStatus(HttpStatus.OK)
+    public void unfollowUser(@PathVariable String username, CredentialsDto credentialsDto){
+        userService.unfollowUser(username, credentialsDto);
+    }
+
+    // will uncomment when TweetResponseDto is added
+    // @GetMapping("/@{username}/feed")
+    // @ResponseStatus(HttpStatus.OK)
+    // public List<TweetResponseDto> getFeed(@PathVariable String username);
+
+    // @GetMapping("/@{username}/tweets")
+    // @ResponseStatus(HttpStatus.OK)
+    // public List<TweetResponseDto> getTweets(@PathVariable String username);
+
+    // @GetMapping("/@{username}/mentions")
+    // @ResponseStatus(HttpStatus.OK)
+    // public List<TweetResponseDto> getMentions(@PathVariable String username);
+
+    @GetMapping("/@{username}/followers")
+    @ResponseStatus(HttpStatus.OK)
+    public List<UserResponseDto> getFollowers(@PathVariable String username){
+        return userService.getFollowers(username);
+    }
+
+
+    @GetMapping("/@{username}/following")
+    @ResponseStatus(HttpStatus.OK)
+    public List<UserResponseDto> getFollowing(@PathVariable String username){
+        return userService.getFollowering(username); // TYPO WILL FIX AFTER IN INFRA BRANCH
+    }
+
+    
+}
