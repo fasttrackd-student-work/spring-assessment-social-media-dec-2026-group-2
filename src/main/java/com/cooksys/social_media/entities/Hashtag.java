@@ -33,7 +33,7 @@ public class Hashtag {
     @CreationTimestamp
     private Timestamp lastUsed;
 
-    @ManyToMany(mappedBy = "hashtag")
+    @ManyToMany(mappedBy = "hashtags")
     @ToString.Exclude
     private Set<Tweet> tweets;
 }
