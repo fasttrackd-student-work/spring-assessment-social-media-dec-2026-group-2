@@ -25,9 +25,5 @@ public class HashtagController {
     public HashtagDto getHashtagByLabel(@PathVariable String label) {
         return hashtagService.getHashtagByLabel(label);
     }
-
-    @GetMapping("/validate/tags/exists/{label}")
-    public boolean validateHashtag(@PathVariable String label) {
-        return hashtagService.validateHashtag(label);
-    }
+    
 }
