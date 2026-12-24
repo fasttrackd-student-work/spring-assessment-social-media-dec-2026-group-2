@@ -9,8 +9,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Column;
+import jakarta.persistence.JoinTable;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -51,12 +53,16 @@ public class Tweet {
   private Tweet repostOf;
 
   @ManyToMany(mappedBy = "tweets")
+  @JoinTable(
+    name = "tweet_hashtags",
+    joinColumns = @JoinColumn(name = "tweet_id"),
+    inverseJoinColumns = @JoinColumn(name = "hashtag_id")
   private List<Hashtag> Hashtags = new ArrayList<>();
 
-  @OneToMany(mappedBy = "likedTweets")
-  private List<like> likes = new ArrayList<>();
+  @ManyToMany(mappedBy = "likedTweets")
+  private List<User> likes = new ArrayList<>();
 
-  @OneToMany(mappedBy = "mentions")
-  private List<Mention> mentions = new ArrayList();
+  @ManyToMany(mappedBy = "mentions")
+  private List<User> mentions = new ArrayList();
 
 }
