@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.model.CredentialsDto;
+import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.repositories.UserRepository;
 // import com.cooksys.social_media.services.TweetResponseDto;
@@ -63,23 +64,23 @@ public class UserServiceImpl implements UserService{
         throw new UnsupportedOperationException("Unimplemented method 'unfollowUser'");
     }
 
-    // @Override
-    // public List<TweetResponseDto> getFeed(String username) {
-    //     // TODO Auto-generated method stub
-    //     throw new UnsupportedOperationException("Unimplemented method 'getFeed'");
-    // }
+    @Override
+    public List<TweetResponseDto> getFeed(String username) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getFeed'");
+    }
 
-    // @Override
-    // public List<TweetResponseDto> getTweets(String username) {
-    //     // TODO Auto-generated method stub
-    //     throw new UnsupportedOperationException("Unimplemented method 'getTweets'");
-    // }
+    @Override
+    public List<TweetResponseDto> getTweets(String username) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getTweets'");
+    }
 
-    // @Override
-    // public List<TweetResponseDto> getMentions(String username) {
-    //     // TODO Auto-generated method stub
-    //     throw new UnsupportedOperationException("Unimplemented method 'getMentions'");
-    // }
+    @Override
+    public List<TweetResponseDto> getMentions(String username) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getMentions'");
+    }
 
     @Override
     public List<UserResponseDto> getFollowers(String username) {
