@@ -1,17 +1,19 @@
-package com.cooksys.social-media.mappers;
+package com.cooksys.social_media.mappers;
 
 import org.mapstruct.Mapper;
 
-import com.cooksys.social-media.entities.Tweet;
-import com.cooksys.social-media.model.TweetRequestDto;
-import com.cooksys.social-media.model.TweetResponseDto;
+/*
+import com.cooksys.social_media.entities.Tweet;
+import com.cooksys.social_media.model.TweetRequestDto;
+import com.cooksys.social_media.model.TweetResponseDto;
 
 
 @Mapper(componentModel = "spring")
 public interface TweetMapper {
-  Tweet requestDtoToEntity(TweetRequestDto tweetrequestdto);
+  Tweet requestDtoToEntity(TweetRequestDto tweetRequestDto);
 
   TweetResponseDto entityToResponseDto(Tweet tweet);
 
   List<TweetResponseDto> entitiesToResponseDtos(List<Tweet> tweets);
 }
+*/
