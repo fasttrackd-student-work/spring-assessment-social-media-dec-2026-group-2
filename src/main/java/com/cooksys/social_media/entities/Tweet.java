@@ -43,12 +43,12 @@ public class Tweet {
   private String content;
 
   // Can be null
-  @OneToMany
+  @ManyToOne
   @JoinColumn
   private Tweet inReplyTo;
 
   // Can be null
-  @OneToMany
+  @ManyToOne
   @JoinColumn
   private Tweet repostOf;
 
