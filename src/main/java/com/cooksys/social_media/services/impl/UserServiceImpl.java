@@ -4,8 +4,10 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.UserResponseDto;
+import com.cooksys.social_media.repositories.UserRepository;
 // import com.cooksys.social_media.services.TweetResponseDto;
 import com.cooksys.social_media.services.UserService;
 
@@ -16,6 +18,8 @@ import lombok.RequiredArgsConstructor;
 public class UserServiceImpl implements UserService{
 
     // add repository and mapper
+    private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
     @Override
     public List<UserResponseDto> getUsers() {
