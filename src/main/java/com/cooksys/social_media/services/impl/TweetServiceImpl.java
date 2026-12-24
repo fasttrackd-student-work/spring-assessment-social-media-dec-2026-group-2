@@ -26,7 +26,7 @@ public class TweetServiceImpl implements TweetService {
   private final TweetMapper tweetMapper;
 
   @Override
-  public List<TweetResponseDto> listTweets() {
+  public List<TweetResponseDto> listAllTweets() {
     throw new UnsupportedOperationException("TODO");
   }
 
