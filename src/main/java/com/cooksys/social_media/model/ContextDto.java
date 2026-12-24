@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@NoArgsContstructor
+@NoArgsConstructor
 public class ContextDto {
   
   TweetResponseDto target;

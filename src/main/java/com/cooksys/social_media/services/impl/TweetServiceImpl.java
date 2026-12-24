@@ -10,6 +10,8 @@ import com.cooksys.social_media.model.TweetRequestDto;
 import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.model.CredentialsDto;
+import com.cooksys.social_media.model.HashtagDto;
+import com.cooksys.social_media.model.ContextDto;
 import com.cooksys.social_media.repositories.TweetRepository;
 import com.cooksys.social_media.services.TweetService;
 
