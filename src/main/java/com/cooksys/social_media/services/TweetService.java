@@ -7,7 +7,7 @@ import com.cooksys.social_media.model.OrderResponseDto;
 
 public interface OrderService {
   
-  List<TweetResponseDto> listTweets();
+  List<TweetResponseDto> listAllTweets();
 
   TweetResponseDto createTweet(TweetRequestDto tweetRequestDto);
 
