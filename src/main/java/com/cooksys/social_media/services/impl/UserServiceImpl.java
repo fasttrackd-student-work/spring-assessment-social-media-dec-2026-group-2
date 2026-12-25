@@ -40,7 +40,7 @@ public class UserServiceImpl implements UserService{
             && hasText(userRequestDto.profile().email());
     }
 
-    private User auth(CredentialsDto credentialsDto){
+    private User credentialAuth(CredentialsDto credentialsDto){
         if (credentialsDto == null
             || !hasText(credentialsDto.username())
             || !hasText(credentialsDto.password())) {
@@ -66,8 +66,28 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public UserResponseDto createUser(UserRequestDto userRequestDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'createUser'");
+        if (!validateUserRequestDto(userRequestDto)) {
+            throw new BadRequestException("Request is not valid");
+        }
+
+        String username = userRequestDto.credentials().username();
+        Optional<User> optionalUser = userRepository.findByCredentialsUsername(username);
+
+        if (optionalUser.isPresent()) {
+            User user = optionalUser.get();
+            String password = userRequestDto.credentials().password();
+
+            if (!user.isDeleted() || !user.getCredentials().getPassword().equals(password)) {
+                throw new BadRequestException("Username is not available");
+            }
+
+            user.setDeleted(false);
+            user.getTweets().forEach(tweet -> tweet.setDeleted(false));
+            return userMapper.entityToDto(userRepository.saveAndFlush(user));
+        }
+
+        User userToSave = userMapper.dtoToEntity(userRequestDto);
+        return userMapper.entityToDto(userRepository.saveAndFlush(userToSave));
     }
 
     @Override

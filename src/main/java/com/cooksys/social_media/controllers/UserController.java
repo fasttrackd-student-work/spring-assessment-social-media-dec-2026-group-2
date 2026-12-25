@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,7 +36,7 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponseDto createUser(UserRequestDto userRequestDto){
+    public UserResponseDto createUser(@RequestBody UserRequestDto userRequestDto){
         return userService.createUser(userRequestDto);
     }
 
@@ -48,25 +49,25 @@ public class UserController {
     //Only the profile fields sent are changed: an empty profile changes nothing
     @PatchMapping("/@{username}")
     @ResponseStatus(HttpStatus.OK)
-    public UserResponseDto updateUser(@PathVariable String username, UserRequestDto userRequestDto){
+    public UserResponseDto updateUser(@PathVariable String username, @RequestBody UserRequestDto userRequestDto){
         return userService.updateUser(username, userRequestDto);
     }
 
     @DeleteMapping("/@{username}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public UserResponseDto deleteUser(@PathVariable String username, CredentialsDto credentialsDto){
+    public UserResponseDto deleteUser(@PathVariable String username, @RequestBody CredentialsDto credentialsDto){
         return userService.deleteUser(username, credentialsDto);
     }
 
     @PostMapping("/@{username}/follow")
     @ResponseStatus(HttpStatus.OK)
-    public void followUser(@PathVariable String username, CredentialsDto credentialsDto){
+    public void followUser(@PathVariable String username, @RequestBody CredentialsDto credentialsDto){
         userService.followUser(username, credentialsDto);
     }
 
     @PostMapping("/@{username}/unfollow")
     @ResponseStatus(HttpStatus.OK)
-    public void unfollowUser(@PathVariable String username, CredentialsDto credentialsDto){
+    public void unfollowUser(@PathVariable String username, @RequestBody CredentialsDto credentialsDto){
         userService.unfollowUser(username, credentialsDto);
     }
 
