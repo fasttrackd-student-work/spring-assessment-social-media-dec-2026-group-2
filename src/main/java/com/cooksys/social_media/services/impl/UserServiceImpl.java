@@ -9,7 +9,6 @@ import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.repositories.UserRepository;
-// import com.cooksys.social_media.services.TweetResponseDto;
 import com.cooksys.social_media.services.UserService;
 
 import lombok.RequiredArgsConstructor;

@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cooksys.social_media.model.CredentialsDto;
+import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.services.UserService;
 
@@ -69,17 +70,23 @@ public class UserController {
     }
 
     // will uncomment when TweetResponseDto is added
-    // @GetMapping("/@{username}/feed")
-    // @ResponseStatus(HttpStatus.OK)
-    // public List<TweetResponseDto> getFeed(@PathVariable String username);
+    @GetMapping("/@{username}/feed")
+    @ResponseStatus(HttpStatus.OK)
+    public List<TweetResponseDto> getFeed(@PathVariable String username){
+        return userService.getFeed(username);
+    }
 
-    // @GetMapping("/@{username}/tweets")
-    // @ResponseStatus(HttpStatus.OK)
-    // public List<TweetResponseDto> getTweets(@PathVariable String username);
+    @GetMapping("/@{username}/tweets")
+    @ResponseStatus(HttpStatus.OK)
+    public List<TweetResponseDto> getTweets(@PathVariable String username){
+        return userService.getTweets(username);
+    }
 
-    // @GetMapping("/@{username}/mentions")
-    // @ResponseStatus(HttpStatus.OK)
-    // public List<TweetResponseDto> getMentions(@PathVariable String username);
+    @GetMapping("/@{username}/mentions")
+    @ResponseStatus(HttpStatus.OK)
+    public List<TweetResponseDto> getMentions(@PathVariable String username){
+        return userService.getMentions(username);
+    }
 
     @GetMapping("/@{username}/followers")
     @ResponseStatus(HttpStatus.OK)
