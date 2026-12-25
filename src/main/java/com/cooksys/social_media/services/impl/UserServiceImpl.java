@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.cooksys.social_media.entities.User;
 import com.cooksys.social_media.exceptions.BadRequestException;
 import com.cooksys.social_media.exceptions.NotAuthorizedException;
+import com.cooksys.social_media.exceptions.NotFoundException;
 import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.TweetResponseDto;
@@ -59,6 +60,15 @@ public class UserServiceImpl implements UserService{
         throw new NotAuthorizedException("Invalid username or password"); 
     }
 
+    private User checkAndGetActiveUser(String username){
+        Optional<User> optionalUser = userRepository.findByCredentialsUsernameAndDeletedFalse(username);
+        if(optionalUser.isEmpty()){
+            throw new NotFoundException("User doesn't exist or has been deleted");
+        }
+        
+        return optionalUser.get();
+    }
+
     @Override
     public List<UserResponseDto> getUsers() {
         return userMapper.entitiesToDtos(userRepository.findAllByDeletedFalse());
@@ -92,8 +102,7 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public UserResponseDto getUser(String username) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getUser'");
+        return userMapper.entityToDto(checkAndGetActiveUser(username));
     }
 
     @Override
