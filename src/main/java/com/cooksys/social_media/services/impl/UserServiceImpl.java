@@ -5,12 +5,14 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.cooksys.social_media.entities.Profile;
 import com.cooksys.social_media.entities.User;
 import com.cooksys.social_media.exceptions.BadRequestException;
 import com.cooksys.social_media.exceptions.NotAuthorizedException;
 import com.cooksys.social_media.exceptions.NotFoundException;
 import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.model.CredentialsDto;
+import com.cooksys.social_media.model.ProfileDto;
 import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserRequestDto;
 import com.cooksys.social_media.model.UserResponseDto;
@@ -32,12 +34,16 @@ public class UserServiceImpl implements UserService{
         return s != null && !s.isBlank();
     }
 
-    private boolean validateUserRequestDto(UserRequestDto userRequestDto){
+    private boolean hasCredentialsAndProfile(UserRequestDto userRequestDto){
         return userRequestDto != null
             && userRequestDto.credentials() != null
             && userRequestDto.profile() != null
             && hasText(userRequestDto.credentials().username()) 
-            && hasText(userRequestDto.credentials().password()) 
+            && hasText(userRequestDto.credentials().password());
+    }
+
+    private boolean isValidForCreate(UserRequestDto userRequestDto){
+        return hasCredentialsAndProfile(userRequestDto)
             && hasText(userRequestDto.profile().email());
     }
 
@@ -76,7 +82,7 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public UserResponseDto createUser(UserRequestDto userRequestDto) {
-        if (!validateUserRequestDto(userRequestDto)) {
+        if (!isValidForCreate(userRequestDto)) {
             throw new BadRequestException("Request is not valid");
         }
 
@@ -107,8 +113,30 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public UserResponseDto updateUser(String username, UserRequestDto userRequestDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateUser'");
+        User userToUpdate = checkAndGetActiveUser(username);
+
+        if(!hasCredentialsAndProfile(userRequestDto)){
+            throw new BadRequestException("User Request is not Valid");
+        }
+
+        if(!userToUpdate.getCredentials().getPassword().equals(userRequestDto.credentials().password())
+            || !userToUpdate.getCredentials().getUsername().equals(userRequestDto.credentials().username())){
+            throw new BadRequestException("Credentials don't match");
+        }   
+        
+        Profile profileToUpdate = userToUpdate.getProfile();
+        ProfileDto profileUpdates = userRequestDto.profile();
+
+        if(hasText(profileUpdates.firstName())) 
+            profileToUpdate.setFirstName(profileUpdates.firstName());
+        if(hasText(profileUpdates.lastName()))        
+            profileToUpdate.setLastName(profileUpdates.lastName());
+        if(hasText(profileUpdates.email()))
+            profileToUpdate.setEmail(profileUpdates.email());
+        if(hasText(profileUpdates.phone()))
+            profileToUpdate.setPhone(profileUpdates.phone());
+
+        return userMapper.entityToDto(userRepository.saveAndFlush(userToUpdate));
     }
 
     @Override
