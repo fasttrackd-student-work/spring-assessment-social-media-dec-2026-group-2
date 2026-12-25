@@ -1,15 +1,19 @@
 package com.cooksys.social_media.services.impl;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.cooksys.social_media.entities.User;
+import com.cooksys.social_media.exceptions.BadRequestException;
+import com.cooksys.social_media.exceptions.NotAuthorizedException;
 import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.TweetResponseDto;
+import com.cooksys.social_media.model.UserRequestDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.repositories.UserRepository;
-// import com.cooksys.social_media.services.TweetResponseDto;
 import com.cooksys.social_media.services.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -22,14 +26,46 @@ public class UserServiceImpl implements UserService{
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
-    @Override
-    public List<UserResponseDto> getUsers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getUsers'");
+    //Helper functions
+    private boolean hasText(String s) {
+        return s != null && !s.isBlank();
+    }
+
+    private boolean validateUserRequestDto(UserRequestDto userRequestDto){
+        return userRequestDto != null
+            && userRequestDto.credentials() != null
+            && userRequestDto.profile() != null
+            && hasText(userRequestDto.credentials().username()) 
+            && hasText(userRequestDto.credentials().password()) 
+            && hasText(userRequestDto.profile().email());
+    }
+
+    private User auth(CredentialsDto credentialsDto){
+        if (credentialsDto == null
+            || !hasText(credentialsDto.username())
+            || !hasText(credentialsDto.password())) {
+            throw new BadRequestException("Username and password are required");
+        }
+
+        Optional<User> optionalUser = userRepository.findByCredentialsUsernameAndDeletedFalse(credentialsDto.username());
+        
+        if(!optionalUser.isEmpty()){
+            User user = optionalUser.get();
+            if(user.getCredentials().getPassword().equals(credentialsDto.password())){
+                return user;
+            }
+        }
+
+        throw new NotAuthorizedException("Invalid username or password"); 
     }
 
     @Override
-    public UserResponseDto createUser(UserResponseDto userResponseDto) {
+    public List<UserResponseDto> getUsers() {
+        return userMapper.entitiesToDtos(userRepository.findAllByDeletedFalse());
+    }
+
+    @Override
+    public UserResponseDto createUser(UserRequestDto userRequestDto) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'createUser'");
     }
@@ -41,7 +77,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public UserResponseDto updateUser(String username, UserResponseDto userResponseDto) {
+    public UserResponseDto updateUser(String username, UserRequestDto userRequestDto) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'updateUser'");
     }

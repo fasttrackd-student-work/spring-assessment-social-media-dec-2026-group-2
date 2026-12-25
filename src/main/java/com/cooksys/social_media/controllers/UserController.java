@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cooksys.social_media.model.CredentialsDto;
+import com.cooksys.social_media.model.TweetResponseDto;
+import com.cooksys.social_media.model.UserRequestDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.services.UserService;
 
@@ -33,8 +35,8 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponseDto createUser(UserResponseDto userResponseDto){
-        return userService.createUser(userResponseDto);
+    public UserResponseDto createUser(UserRequestDto userRequestDto){
+        return userService.createUser(userRequestDto);
     }
 
     @GetMapping("/@{username}")
@@ -46,8 +48,8 @@ public class UserController {
     //Only the profile fields sent are changed: an empty profile changes nothing
     @PatchMapping("/@{username}")
     @ResponseStatus(HttpStatus.OK)
-    public UserResponseDto updateUser(@PathVariable String username, UserResponseDto userResponseDto){
-        return userService.updateUser(username, userResponseDto);
+    public UserResponseDto updateUser(@PathVariable String username, UserRequestDto userRequestDto){
+        return userService.updateUser(username, userRequestDto);
     }
 
     @DeleteMapping("/@{username}")
@@ -69,17 +71,23 @@ public class UserController {
     }
 
     // will uncomment when TweetResponseDto is added
-    // @GetMapping("/@{username}/feed")
-    // @ResponseStatus(HttpStatus.OK)
-    // public List<TweetResponseDto> getFeed(@PathVariable String username);
+    @GetMapping("/@{username}/feed")
+    @ResponseStatus(HttpStatus.OK)
+    public List<TweetResponseDto> getFeed(@PathVariable String username){
+        return userService.getFeed(username);
+    }
 
-    // @GetMapping("/@{username}/tweets")
-    // @ResponseStatus(HttpStatus.OK)
-    // public List<TweetResponseDto> getTweets(@PathVariable String username);
+    @GetMapping("/@{username}/tweets")
+    @ResponseStatus(HttpStatus.OK)
+    public List<TweetResponseDto> getTweets(@PathVariable String username){
+        return userService.getTweets(username);
+    }
 
-    // @GetMapping("/@{username}/mentions")
-    // @ResponseStatus(HttpStatus.OK)
-    // public List<TweetResponseDto> getMentions(@PathVariable String username);
+    @GetMapping("/@{username}/mentions")
+    @ResponseStatus(HttpStatus.OK)
+    public List<TweetResponseDto> getMentions(@PathVariable String username){
+        return userService.getMentions(username);
+    }
 
     @GetMapping("/@{username}/followers")
     @ResponseStatus(HttpStatus.OK)
