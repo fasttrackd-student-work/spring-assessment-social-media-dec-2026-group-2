@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.TweetResponseDto;
+import com.cooksys.social_media.model.UserRequestDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.repositories.UserRepository;
 import com.cooksys.social_media.services.UserService;
@@ -21,14 +22,15 @@ public class UserServiceImpl implements UserService{
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
+    //Helper functions
+
     @Override
     public List<UserResponseDto> getUsers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getUsers'");
+        return userMapper.entitiesToDtos(userRepository.findAllByDeletedFalse());
     }
 
     @Override
-    public UserResponseDto createUser(UserResponseDto userResponseDto) {
+    public UserResponseDto createUser(UserRequestDto userRequestDto) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'createUser'");
     }
@@ -40,7 +42,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public UserResponseDto updateUser(String username, UserResponseDto userResponseDto) {
+    public UserResponseDto updateUser(String username, UserRequestDto userRequestDto) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'updateUser'");
     }

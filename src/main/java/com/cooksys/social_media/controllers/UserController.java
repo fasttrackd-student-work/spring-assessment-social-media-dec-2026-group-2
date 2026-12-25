@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.TweetResponseDto;
+import com.cooksys.social_media.model.UserRequestDto;
 import com.cooksys.social_media.model.UserResponseDto;
 import com.cooksys.social_media.services.UserService;
 
@@ -34,8 +35,8 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponseDto createUser(UserResponseDto userResponseDto){
-        return userService.createUser(userResponseDto);
+    public UserResponseDto createUser(UserRequestDto userRequestDto){
+        return userService.createUser(userRequestDto);
     }
 
     @GetMapping("/@{username}")
@@ -47,8 +48,8 @@ public class UserController {
     //Only the profile fields sent are changed: an empty profile changes nothing
     @PatchMapping("/@{username}")
     @ResponseStatus(HttpStatus.OK)
-    public UserResponseDto updateUser(@PathVariable String username, UserResponseDto userResponseDto){
-        return userService.updateUser(username, userResponseDto);
+    public UserResponseDto updateUser(@PathVariable String username, UserRequestDto userRequestDto){
+        return userService.updateUser(username, userRequestDto);
     }
 
     @DeleteMapping("/@{username}")
