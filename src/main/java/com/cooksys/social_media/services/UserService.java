@@ -33,4 +33,5 @@ public interface UserService {
 
     List<UserResponseDto> getFollowering(String username);
 
+
 }
