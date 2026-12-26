@@ -20,6 +20,8 @@ import lombok.NoArgsConstructor;
 
 import java.sql.Timestamp;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 @Entity
 @NoArgsConstructor
 @Getter
@@ -35,6 +37,7 @@ public class Tweet {
   private User author;
 
   @Column(nullable = false)
+  @CreationTimestamp
   private Timestamp posted;
 
   private boolean deleted = false;

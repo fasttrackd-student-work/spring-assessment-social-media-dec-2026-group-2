@@ -1,6 +1,7 @@
 package com.cooksys.social_media.services.impl;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import org.springframework.stereotype.Service;
 
@@ -27,7 +28,16 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public List<TweetResponseDto> listAllTweets() {
-    throw new UnsupportedOperationException("TODO");
+    
+    List<Tweet> tweets = tweetRepository.findAll();
+
+    List<TweetResponseDto> tweetsDto = new ArrayList<>();
+
+    for (Tweet t : tweets) {
+      tweetsDto.add(tweetMapper.entityToResponseDto(t));
+    }
+
+    return tweetsDto;
   }
 
   @Override
