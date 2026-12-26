@@ -155,8 +155,11 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public void followUser(String username, CredentialsDto credentialsDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'followUser'");
+        User userToUpdate = credentialAuth(credentialsDto);
+        
+        User userToFollow = checkAndGetActiveUser(username);
+
+        if(userToFollow.getFollowers())
     }
 
     @Override
