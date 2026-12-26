@@ -1,6 +1,9 @@
 package com.cooksys.social_media.entities;
 
 import java.util.List;
+
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.util.ArrayList;
 
 import jakarta.persistence.Entity;
@@ -35,6 +38,7 @@ public class Tweet {
   private User author;
 
   @Column(nullable = false)
+  @CreationTimestamp
   private Timestamp posted;
 
   private boolean deleted = false;

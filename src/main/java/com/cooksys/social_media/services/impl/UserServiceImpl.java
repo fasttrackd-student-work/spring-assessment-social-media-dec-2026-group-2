@@ -1,15 +1,18 @@
 package com.cooksys.social_media.services.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.cooksys.social_media.entities.Profile;
+import com.cooksys.social_media.entities.Tweet;
 import com.cooksys.social_media.entities.User;
 import com.cooksys.social_media.exceptions.BadRequestException;
 import com.cooksys.social_media.exceptions.NotAuthorizedException;
 import com.cooksys.social_media.exceptions.NotFoundException;
+import com.cooksys.social_media.mappers.TweetMapper;
 import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.ProfileDto;
@@ -28,6 +31,7 @@ public class UserServiceImpl implements UserService{
     // add repository and mapper
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final TweetMapper tweetMapper;
 
     //Helper functions
     private boolean hasText(String s) {
@@ -73,6 +77,14 @@ public class UserServiceImpl implements UserService{
         }
         
         return optionalUser.get();
+    }
+
+    private void addActiveTweets(User author, List<TweetResponseDto> feed){
+        for(Tweet tweet: author.getTweets()){
+            if(!tweet.isDeleted()){
+                feed.add(tweetMapper.entityToResponseDto(tweet));
+            }
+        }
     }
 
     @Override
@@ -197,8 +209,18 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public List<TweetResponseDto> getFeed(String username) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFeed'");
+        User user = checkAndGetActiveUser(username);
+
+        List<TweetResponseDto> feed = new ArrayList<>();
+
+        addActiveTweets(user, feed);
+
+        for (User followedUser : user.getFollowing()) {
+            if(!followedUser.isDeleted())
+                addActiveTweets(followedUser, feed);
+        }
+
+        return feed;
     }
 
     @Override
