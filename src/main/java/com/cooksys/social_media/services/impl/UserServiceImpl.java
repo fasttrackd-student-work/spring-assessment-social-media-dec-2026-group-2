@@ -164,7 +164,7 @@ public class UserServiceImpl implements UserService{
         }
 
         if(userToFollow.getFollowers().contains(userToUpdate)){
-            throw new BadRequestException("Already following User: " + userToFollow);
+            throw new BadRequestException("Already following User: " + username);
         }
 
         userToUpdate.getFollowing().add(userToFollow);
@@ -176,8 +176,23 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public void unfollowUser(String username, CredentialsDto credentialsDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'unfollowUser'");
+        User userToUpdate = credentialAuth(credentialsDto);
+        
+        User userToUnollow = checkAndGetActiveUser(username);
+
+        if(userToUnollow.getId().equals(userToUpdate.getId())){
+            throw new BadRequestException("Can't unfollow yourself");
+        }
+
+        if(!userToUnollow.getFollowers().contains(userToUpdate)){
+            throw new BadRequestException("Not following User: " + username);
+        }
+
+        userToUpdate.getFollowing().remove(userToUnollow);
+        userToUnollow.getFollowers().remove(userToUpdate);
+
+        userRepository.saveAndFlush(userToUpdate);
+        userRepository.saveAndFlush(userToUnollow);
     }
 
     @Override
