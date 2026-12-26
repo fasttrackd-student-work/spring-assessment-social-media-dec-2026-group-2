@@ -237,8 +237,16 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public List<UserResponseDto> getFollowers(String username) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFollowers'");
+        List<UserResponseDto> followers = new ArrayList<>();
+
+        User user = checkAndGetActiveUser(username);
+
+        for(User followingUser: user.getFollowers()){
+            if(!followingUser.isDeleted())
+                followers.add(userMapper.entityToDto(followingUser));
+        }
+
+        return followers;
     }
 
     @Override
