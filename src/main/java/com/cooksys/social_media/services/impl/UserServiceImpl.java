@@ -141,8 +141,16 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public UserResponseDto deleteUser(String username, CredentialsDto credentialsDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteUser'");
+        User userToDelete = credentialAuth(credentialsDto);
+
+        if (!userToDelete.getCredentials().getUsername().equals(username)) {
+            throw new NotAuthorizedException("Not authorized to delete this user");
+        }
+
+        userToDelete.setDeleted(true);
+        userToDelete.getTweets().forEach(tweet -> tweet.setDeleted(true));
+
+        return userMapper.entityToDto(userRepository.saveAndFlush(userToDelete));
     }
 
     @Override
