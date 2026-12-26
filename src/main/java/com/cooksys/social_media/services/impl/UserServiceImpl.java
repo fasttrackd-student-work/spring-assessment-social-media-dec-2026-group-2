@@ -159,7 +159,19 @@ public class UserServiceImpl implements UserService{
         
         User userToFollow = checkAndGetActiveUser(username);
 
-        if(userToFollow.getFollowers())
+        if(userToFollow.getId().equals(userToUpdate.getId())){
+            throw new BadRequestException("Can't follow yourself");
+        }
+
+        if(userToFollow.getFollowers().contains(userToUpdate)){
+            throw new BadRequestException("Already following User: " + userToFollow);
+        }
+
+        userToUpdate.getFollowing().add(userToFollow);
+        userToFollow.getFollowers().add(userToUpdate);
+
+        userRepository.saveAndFlush(userToUpdate);
+        userRepository.saveAndFlush(userToFollow);
     }
 
     @Override
