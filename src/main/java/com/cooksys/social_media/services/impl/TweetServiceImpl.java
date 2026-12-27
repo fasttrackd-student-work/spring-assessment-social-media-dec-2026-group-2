@@ -15,6 +15,7 @@ import com.cooksys.social_media.entities.Hashtag;
 import com.cooksys.social_media.entities.Credentials;
 import com.cooksys.social_media.mappers.TweetMapper;
 import com.cooksys.social_media.mappers.HashtagMapper;
+import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.mappers.CredentialsMapper;
 import com.cooksys.social_media.model.TweetRequestDto;
 import com.cooksys.social_media.model.TweetResponseDto;
@@ -42,6 +43,7 @@ public class TweetServiceImpl implements TweetService {
   private final TweetMapper tweetMapper;
   private final CredentialsMapper credentialsMapper;
   private final HashtagMapper hashtagMapper;
+  private final UserMapper userMapper;
   
   public static List<String> parseRegex(String text, String regex) {
     return Pattern.compile(regex)
@@ -238,7 +240,11 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public List<UserResponseDto> getLikes(Long id) {
-    throw new UnsupportedOperationException("TODO");
+
+    Tweet tweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
+
+    return userMapper.entitiesToDtos(tweet.getLikes());
+
   }
 
   @Override
