@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import com.cooksys.social_media.model.TweetRequestDto;
 import com.cooksys.social_media.model.TweetResponseDto;
@@ -36,57 +38,57 @@ public class TweetController {
   }
 
   @GetMapping("/{id}")
-  public TweetResponseDto getTweet(Long id) {
+  public TweetResponseDto getTweet(@PathVariable Long id) {
     return tweetService.getTweet(id);
   }
 
   @DeleteMapping("/{id}")
-  public TweetResponseDto deleteTweet(Long id) {
-    return tweetService.deleteTweet(id);
+  public TweetResponseDto deleteTweet(@RequestBody CredentialsDto credentialsDto, @PathVariable Long id) {
+    return tweetService.deleteTweet(credentialsDto, id);
   }
 
   @PostMapping("/{id}/like")
-  public void likeTweet(CredentialsDto credentialsDto, Long id) {
+  public void likeTweet(@RequestBody CredentialsDto credentialsDto, @PathVariable Long id) {
     tweetService.likeTweet(credentialsDto, id);
   }
 
   @PostMapping("/{id}/reply")
-  public  TweetResponseDto createReply(TweetRequestDto tweetRequestDto, Long id) {
+  public  TweetResponseDto createReply(@RequestBody TweetRequestDto tweetRequestDto, @PathVariable Long id) {
     return tweetService.createReply(tweetRequestDto, id);
   }
 
   @PostMapping("/{id}/repost")
-  public  TweetResponseDto createRepost(CredentialsDto credentialsDto, Long id) {
+  public  TweetResponseDto createRepost(@RequestBody CredentialsDto credentialsDto, @PathVariable Long id) {
     return tweetService.createRepost(credentialsDto, id);
   }
 
   @GetMapping("/{id}/tags")
-  public  List<HashtagDto> getHashtags(Long id) {
+  public  List<HashtagDto> getHashtags(@PathVariable Long id) {
     return tweetService.getHashtags(id);
   }
 
   @GetMapping("/{id}/likes")
-  public  List<UserResponseDto> getLikes(Long id) {
+  public  List<UserResponseDto> getLikes(@PathVariable Long id) {
     return tweetService.getLikes(id);
   }
 
   @GetMapping("/{id}/context")
-  public  ContextDto getReplyChain(Long id) {
+  public  ContextDto getReplyChain(@PathVariable Long id) {
     return tweetService.getReplyChain(id);
   }
 
   @GetMapping("/{id}/replies")
-  public  List<TweetResponseDto> getDirectReplies(Long id) {
+  public  List<TweetResponseDto> getDirectReplies(@PathVariable Long id) {
     return tweetService.getDirectReplies(id);
   }
 
   @GetMapping("/{id}/reposts")
-  public  List<TweetResponseDto> getDirectReposts(Long id) {
+  public  List<TweetResponseDto> getDirectReposts(@PathVariable Long id) {
     return tweetService.getDirectReposts(id);
   }
 
   @GetMapping("/{id}/mentions")
-  public  List<UserResponseDto> getMentions(Long id) {
+  public  List<UserResponseDto> getMentions(@PathVariable Long id) {
     return tweetService.getMentions(id);
   }
 }
