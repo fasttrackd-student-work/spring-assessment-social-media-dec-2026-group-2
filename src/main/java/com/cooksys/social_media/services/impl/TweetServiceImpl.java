@@ -261,10 +261,11 @@ public class TweetServiceImpl implements TweetService {
   public List<TweetResponseDto> getDirectReposts(Long id) {
 
     Tweet tweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
-    List<Tweet> directReposts = tweetRepository.findAll();
+    List<Tweet> tweetList = tweetRepository.findAll();
+    List<Tweet> directReposts = new ArrayList<>();
 
-    if (!(directReposts.isEmpty())) {
-      for (Tweet t : directReposts) {
+    if (!(tweetList.isEmpty())) {
+      for (Tweet t : tweetList) {
         if (t.isDeleted() == false && t.getRepostOf().equals(tweet)) {
           directReposts.add(t);
         }
@@ -277,6 +278,17 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public List<UserResponseDto> getMentions(Long id) {
-    throw new UnsupportedOperationException("TODO");
+    
+    Tweet tweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
+    List<User> mentions = tweet.getMentions();
+    List<User> directMentions = new ArrayList<>();
+
+    for (User u : mentions) {
+      if (u.isDeleted() == false) {
+        directMentions.add(u);
+      }
+    }
+
+    return userMapper.entitiesToDtos(directMentions);
   }
 }
