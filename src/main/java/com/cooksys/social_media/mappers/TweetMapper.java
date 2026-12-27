@@ -9,7 +9,7 @@ import com.cooksys.social_media.model.TweetRequestDto;
 import com.cooksys.social_media.model.TweetResponseDto;
 
 
-@Mapper(componentModel = "spring", uses = {CredentialsMapper.class})
+@Mapper(componentModel = "spring")
 public interface TweetMapper {
   Tweet requestDtoToEntity(TweetRequestDto tweetRequestDto);
 
