@@ -33,7 +33,7 @@ public class TweetController {
   }
 
   @PostMapping
-  public TweetResponseDto createTweet(TweetRequestDto tweetRequestDto) {
+  public TweetResponseDto createTweet(@RequestBody TweetRequestDto tweetRequestDto) {
     return tweetService.createTweet(tweetRequestDto);
   }
 
