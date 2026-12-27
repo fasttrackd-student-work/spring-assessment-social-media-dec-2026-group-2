@@ -259,7 +259,20 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public List<TweetResponseDto> getDirectReposts(Long id) {
-    throw new UnsupportedOperationException("TODO");
+
+    Tweet tweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
+    List<Tweet> directReposts = tweetRepository.findAll();
+
+    if (!(directReposts.isEmpty())) {
+      for (Tweet t : directReposts) {
+        if (t.isDeleted() == false && t.getRepostOf().equals(tweet)) {
+          directReposts.add(t);
+        }
+      }
+    }
+
+    return tweetMapper.entitiesToResponseDtos(directReposts);
+
   }
 
   @Override
