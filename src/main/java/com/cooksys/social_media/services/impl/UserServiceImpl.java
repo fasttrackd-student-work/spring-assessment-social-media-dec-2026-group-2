@@ -222,8 +222,11 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public List<TweetResponseDto> getTweets(String username) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getTweets'");
+        User user = checkAndGetActiveUser(username);
+
+        List<Tweet> tweets = tweetRepository.findAllByAuthorAndDeletedFalseOrderByPostedDesc(user);
+
+        return tweetMapper.entitiesToResponseDtos(tweets);
     }
 
     @Override
