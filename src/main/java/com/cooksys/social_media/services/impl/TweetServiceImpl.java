@@ -142,7 +142,14 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public void likeTweet(CredentialsDto credentialsDto, Long id) {
-    throw new UnsupportedOperationException("TODO");
+
+    Credentials credentials = credentialsMapper.dtoToEntity(credentialsDto);
+    User user = userRepository.findByCredentialsUsernameAndCredentialsPasswordAndDeletedFalse(credentials.getUsername(), credentials.getPassword()).orElseThrow(() -> new NotFoundException("User not found"));
+    Tweet tweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
+
+    user.getLikedTweets().add(tweet);
+    tweet.getLikes().add(user);
+    userRepository.saveAndFlush(user);
   }
 
   @Override
