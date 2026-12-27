@@ -154,7 +154,57 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public TweetResponseDto createReply(TweetRequestDto tweetRequestDto, Long id) {
-    throw new UnsupportedOperationException("TODO");
+
+    Tweet newTweet = tweetMapper.requestDtoToEntity(tweetRequestDto);
+    Tweet repliedToTweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
+    Credentials credentials = credentialsMapper.dtoToEntity(tweetRequestDto.getCredentials());
+    User user = userRepository.findByCredentialsUsernameAndCredentialsPasswordAndDeletedFalse(credentials.getUsername(), credentials.getPassword()).orElseThrow(() -> new NotFoundException("User not found"));
+
+    if (newTweet.getContent().isBlank()) throw new BadRequestException("Bad Request");
+
+    String content = newTweet.getContent();
+
+    List<String> hashtags = new ArrayList<>();
+    List<String> mentions = new ArrayList<>();
+
+    if(!(content.isBlank())) {
+      hashtags = parseRegex(content, "(?<!\\S)#([a-zA-Z0-9_]+)");
+      mentions = parseRegex(content, "(?<!\\S)@([a-zA-Z0-9_]+)");
+    }
+
+    if (!(hashtags.isEmpty())) {
+      for (String tag : hashtags) {
+          
+        Hashtag hashtag = hashtagRepository.findByLabel(tag)
+          .orElseGet(() -> {
+            Hashtag newHashtag = new Hashtag();
+            newHashtag.setLabel(tag);
+            return newHashtag;
+          });
+        
+        hashtag.getTweets().add(newTweet);
+        hashtagRepository.saveAndFlush(hashtag);
+        newTweet.getHashtags().add(hashtag);
+      }
+
+      if (!(mentions.isEmpty())) {
+        for (String mention : mentions) {
+
+          User mentioned = userRepository.findByCredentialsUsernameAndDeletedFalse(mention).orElseThrow(() -> new BadRequestException("Bad Request"));
+          newTweet.getMentions().add(mentioned);
+          mentioned.getMentions().add(newTweet);
+          userRepository.saveAndFlush(mentioned);
+        }
+      }
+
+      newTweet.setInReplyTo(repliedToTweet);
+
+      user.getTweets().add(newTweet);
+      userRepository.saveAndFlush(user);
+
+    }
+
+    return tweetMapper.entityToResponseDto(tweetRepository.saveAndFlush(newTweet));
   }
 
   @Override
