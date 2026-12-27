@@ -2,11 +2,19 @@ package com.cooksys.social_media.services.impl;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
 import org.springframework.stereotype.Service;
 
 import com.cooksys.social_media.entities.Tweet;
+import com.cooksys.social_media.entities.User;
+import com.cooksys.social_media.entities.Hashtag;
+import com.cooksys.social_media.entities.Credentials;
 import com.cooksys.social_media.mappers.TweetMapper;
+import com.cooksys.social_media.mappers.CredentialsMapper;
 import com.cooksys.social_media.model.TweetRequestDto;
 import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserResponseDto;
@@ -15,6 +23,10 @@ import com.cooksys.social_media.model.HashtagDto;
 import com.cooksys.social_media.model.ContextDto;
 import com.cooksys.social_media.repositories.TweetRepository;
 import com.cooksys.social_media.services.TweetService;
+import com.cooksys.social_media.repositories.UserRepository;
+import com.cooksys.social_media.repositories.HashtagRepository;
+import com.cooksys.social_media.exceptions.BadRequestException;
+import com.cooksys.social_media.exceptions.NotFoundException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,8 +35,19 @@ import lombok.RequiredArgsConstructor;
 public class TweetServiceImpl implements TweetService {
   
   private final TweetRepository tweetRepository;
+  private final UserRepository userRepository;
+  private final HashtagRepository hashtagRepository;
 
   private final TweetMapper tweetMapper;
+  private final CredentialsMapper credentialsMapper;
+  
+  public static List<String> parseRegex(String text, String regex) {
+    return Pattern.compile(regex)
+                  .matcher(text)
+                  .results()
+                  .map(matchResult -> matchResult.group(1))
+                  .toList();
+  }
 
   @Override
   public List<TweetResponseDto> listAllTweets() {
@@ -42,7 +65,61 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public TweetResponseDto createTweet(TweetRequestDto tweetRequestDto) {
-    throw new UnsupportedOperationException("TODO");
+
+    if (tweetRequestDto.getCredentials() == null)
+      throw new BadRequestException("Bad Request");
+    Credentials credentials = credentialsMapper.dtoToEntity(tweetRequestDto.getCredentials());
+
+    User user = userRepository.findByCredentialsUsernameAndCredentialsPasswordAndDeletedFalse(credentials.getUsername(), credentials.getPassword()).orElseThrow(() -> new NotFoundException("User not found"));
+
+    if (tweetRequestDto.getContent().isBlank()) throw new BadRequestException("Bad Request");
+
+    String content = tweetRequestDto.getContent();
+
+    Tweet t = tweetMapper.requestDtoToEntity(tweetRequestDto);
+    List<String> hashtags = new ArrayList<>();
+    List<String> mentions = new ArrayList<>();
+
+    if(!(content.isBlank())) {
+      hashtags = parseRegex(content, "(?<!\\S)#([a-zA-Z0-9_]+)");
+      mentions = parseRegex(content, "(?<!\\S)@([a-zA-Z0-9_]+)");
+    }
+
+    if (!(hashtags.isEmpty())) {
+      for (String tag : hashtags) {
+          
+        Hashtag hashtag = hashtagRepository.findByLabel(tag)
+          .orElseGet(() -> {
+            Hashtag newHashtag = new Hashtag();
+            newHashtag.setLabel(tag);
+            return newHashtag;
+          });
+        
+        hashtag.getTweets().add(t);
+        hashtagRepository.saveAndFlush(hashtag);
+        t.getHashtags().add(hashtag);
+      }
+
+      if (!(mentions.isEmpty())) {
+        for (String mention : mentions) {
+
+          User mentioned = userRepository.findByCredentialsUsernameAndDeletedFalse(mention).orElseThrow(() -> new BadRequestException("Bad Request"));
+          t.getMentions().add(mentioned);
+          mentioned.getMentions().add(t);
+          userRepository.saveAndFlush(mentioned);
+        }
+      }
+
+      user.getTweets().add(t);
+      userRepository.saveAndFlush(user);
+
+      tweetRepository.saveAndFlush(t);
+
+
+    }
+
+
+    return tweetMapper.entityToResponseDto(tweetRepository.saveAndFlush(t));
   }
 
   @Override

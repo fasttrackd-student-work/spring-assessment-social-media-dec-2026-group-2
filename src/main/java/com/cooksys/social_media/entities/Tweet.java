@@ -2,6 +2,8 @@ package com.cooksys.social_media.entities;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -62,7 +64,7 @@ public class Tweet {
     inverseJoinColumns = @JoinColumn(name = "hashtag_id")
   )
 
-  private List<Hashtag> hashtags = new ArrayList<>();
+  private Set<Hashtag> hashtags = new HashSet<>();
 
   @ManyToMany(mappedBy = "likedTweets")
   private List<User> likes = new ArrayList<>();
