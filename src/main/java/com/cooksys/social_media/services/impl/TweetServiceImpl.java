@@ -1,5 +1,6 @@
 package com.cooksys.social_media.services.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Set;
@@ -124,7 +125,8 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public TweetResponseDto getTweet(Long id) {
-    throw new UnsupportedOperationException("TODO");
+    return tweetMapper.entityToResponseDto(tweetRepository.findById(id)
+    .orElseThrow(() -> new NotFoundException("Tweet not found")));
   }
 
   @Override
@@ -164,7 +166,12 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public List<TweetResponseDto> getDirectReplies(Long id) {
-    throw new UnsupportedOperationException("TODO");
+    Tweet tweet = tweetRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("Tweet not found")); // Checks if tweet exists
+    List<TweetResponseDto> replies = new ArrayList<>();
+    replies.addAll(tweetMapper.entitiesToResponseDtos(tweetRepository.findAllByInReplyToId(id)));
+    replies.sort((t1, t2) -> t1.getPosted().compareTo(t2.getPosted()));
+    return replies;
   }
 
   @Override
