@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.cooksys.social_media.entities.Tweet;
+import com.cooksys.social_media.exceptions.NotFoundException;
 import com.cooksys.social_media.mappers.TweetMapper;
 import com.cooksys.social_media.model.TweetRequestDto;
 import com.cooksys.social_media.model.TweetResponseDto;
@@ -37,7 +38,8 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public TweetResponseDto getTweet(Long id) {
-    throw new UnsupportedOperationException("TODO");
+    return tweetMapper.entityToResponseDto(tweetRepository.findById(id)
+    .orElseThrow(() -> new NotFoundException("Tweet not found")));
   }
 
   @Override
