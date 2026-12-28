@@ -27,8 +27,4 @@ public class HashtagServiceImpl implements HashtagService{
         return hashtagMapper.entityToDto(hashtagRepository.findByLabel(label));
     }
 
-    @Override
-    public boolean validateHashtag(String label) {
-        return hashtagRepository.existsByLabel(label);
-    }
 }
