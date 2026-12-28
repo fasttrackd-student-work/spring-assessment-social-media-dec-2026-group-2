@@ -96,7 +96,7 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public boolean validateUsernameExists(String username) {
-        return userRepository.existsByUsernameAndDeletedFalse(username);
+        return userRepository.existsByCredentialsUsernameAndDeletedFalse(username);
     }
 
 }
