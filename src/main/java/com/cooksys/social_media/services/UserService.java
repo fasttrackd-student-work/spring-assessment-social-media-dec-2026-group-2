@@ -4,18 +4,19 @@ import java.util.List;
 
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.TweetResponseDto;
+import com.cooksys.social_media.model.UserRequestDto;
 import com.cooksys.social_media.model.UserResponseDto;
 
 public interface UserService {
 
     List<UserResponseDto> getUsers();
 
-    UserResponseDto createUser(UserResponseDto userResponseDto);
+    UserResponseDto createUser(UserRequestDto userRequestDto);
 
     UserResponseDto getUser(String username);
 
     //Only the profile fields sent are changed: an empty profile changes nothing
-    UserResponseDto updateUser(String username, UserResponseDto userResponseDto);
+    UserResponseDto updateUser(String username, UserRequestDto userRequestDto);
 
     UserResponseDto deleteUser(String username, CredentialsDto credentialsDto);
 
