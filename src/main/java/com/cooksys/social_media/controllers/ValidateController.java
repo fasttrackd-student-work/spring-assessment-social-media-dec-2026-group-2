@@ -21,13 +21,13 @@ public class ValidateController {
     }
 
     @GetMapping("/username/exists/@{username}")
-    public boolean findUsernameExists(@PathVariable String username) {
-        return validateService.findUsernameExists(username);
+    public boolean validateUsernameExists(@PathVariable String username) {
+        return validateService.validateUsernameExists(username);
     }
 
     @GetMapping("/username/available/@{username}")
-    public boolean findUsernameAvailable(@PathVariable String username) {
-        return validateService.findUsernameAvailable(username);
+    public boolean validateUsernameAvailable(@PathVariable String username) {
+        return validateService.validateUsernameAvailable(username);
     }
 
 }
