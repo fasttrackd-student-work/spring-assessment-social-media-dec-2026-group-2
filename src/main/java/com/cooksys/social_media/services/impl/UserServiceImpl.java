@@ -19,6 +19,7 @@ import com.cooksys.social_media.model.ProfileDto;
 import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.model.UserRequestDto;
 import com.cooksys.social_media.model.UserResponseDto;
+import com.cooksys.social_media.repositories.TweetRepository;
 import com.cooksys.social_media.repositories.UserRepository;
 import com.cooksys.social_media.services.UserService;
 
@@ -32,6 +33,7 @@ public class UserServiceImpl implements UserService{
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final TweetMapper tweetMapper;
+    private final TweetRepository tweetRepository;
 
     //Helper functions
     private boolean hasText(String s) {
@@ -77,14 +79,6 @@ public class UserServiceImpl implements UserService{
         }
         
         return optionalUser.get();
-    }
-
-    private void addActiveTweets(User author, List<TweetResponseDto> feed){
-        for(Tweet tweet: author.getTweets()){
-            if(!tweet.isDeleted()){
-                feed.add(tweetMapper.entityToResponseDto(tweet));
-            }
-        }
     }
 
     @Override
@@ -211,16 +205,19 @@ public class UserServiceImpl implements UserService{
     public List<TweetResponseDto> getFeed(String username) {
         User user = checkAndGetActiveUser(username);
 
-        List<TweetResponseDto> feed = new ArrayList<>();
+        List<User> authors = new ArrayList<>();
+        authors.add(user);
 
-        addActiveTweets(user, feed);
-
-        for (User followedUser : user.getFollowing()) {
-            if(!followedUser.isDeleted())
-                addActiveTweets(followedUser, feed);
+        for(User followedUser : user.getFollowing()){
+            if(!followedUser.isDeleted()){
+                authors.add(followedUser);
+            }
         }
 
-        return feed;
+        // had to use AI to create a derived query for finding all tweets of a list of users 
+        List<Tweet> tweets = tweetRepository.findByAuthorInAndDeletedFalseOrderByPostedDesc(authors);
+
+        return tweetMapper.entitiesToResponseDtos(tweets);
     }
 
     @Override
