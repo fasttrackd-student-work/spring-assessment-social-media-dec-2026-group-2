@@ -100,7 +100,7 @@ public class UserController {
     @GetMapping("/@{username}/following")
     @ResponseStatus(HttpStatus.OK)
     public List<UserResponseDto> getFollowing(@PathVariable String username){
-        return userService.getFollowering(username); // TYPO WILL FIX AFTER IN INFRA BRANCH
+        return userService.getFollowing(username); // TYPO WILL FIX AFTER IN INFRA BRANCH
     }
 
     

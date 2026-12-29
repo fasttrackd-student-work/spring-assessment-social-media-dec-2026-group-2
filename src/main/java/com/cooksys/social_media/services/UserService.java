@@ -32,7 +32,7 @@ public interface UserService {
 
     List<UserResponseDto> getFollowers(String username);
 
-    List<UserResponseDto> getFollowering(String username);
+    List<UserResponseDto> getFollowing(String username);
 
     boolean validateUsernameExists(String username);
 

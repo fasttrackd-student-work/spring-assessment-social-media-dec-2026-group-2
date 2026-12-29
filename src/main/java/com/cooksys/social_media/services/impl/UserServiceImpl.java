@@ -87,52 +87,6 @@ public class UserServiceImpl implements UserService{
         }
     }
 
-    //Helper functions
-    private boolean hasText(String s) {
-        return s != null && !s.isBlank();
-    }
-
-    private boolean hasCredentialsAndProfile(UserRequestDto userRequestDto){
-        return userRequestDto != null
-            && userRequestDto.credentials() != null
-            && userRequestDto.profile() != null
-            && hasText(userRequestDto.credentials().username()) 
-            && hasText(userRequestDto.credentials().password());
-    }
-
-    private boolean isValidForCreate(UserRequestDto userRequestDto){
-        return hasCredentialsAndProfile(userRequestDto)
-            && hasText(userRequestDto.profile().email());
-    }
-
-    private User credentialAuth(CredentialsDto credentialsDto){
-        if (credentialsDto == null
-            || !hasText(credentialsDto.username())
-            || !hasText(credentialsDto.password())) {
-            throw new BadRequestException("Username and password are required");
-        }
-
-        Optional<User> optionalUser = userRepository.findByCredentialsUsernameAndDeletedFalse(credentialsDto.username());
-        
-        if(!optionalUser.isEmpty()){
-            User user = optionalUser.get();
-            if(user.getCredentials().getPassword().equals(credentialsDto.password())){
-                return user;
-            }
-        }
-
-        throw new NotAuthorizedException("Invalid username or password"); 
-    }
-
-    private User checkAndGetActiveUser(String username){
-        Optional<User> optionalUser = userRepository.findByCredentialsUsernameAndDeletedFalse(username);
-        if(optionalUser.isEmpty()){
-            throw new NotFoundException("User doesn't exist or has been deleted");
-        }
-        
-        return optionalUser.get();
-    }
-
     @Override
     public List<UserResponseDto> getUsers() {
         return userMapper.entitiesToDtos(userRepository.findAllByDeletedFalse());
@@ -296,9 +250,17 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public List<UserResponseDto> getFollowering(String username) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFollowering'");
+    public List<UserResponseDto> getFollowing(String username) {
+        List<UserResponseDto> followers = new ArrayList<>();
+
+        User user = checkAndGetActiveUser(username);
+
+        for(User followedUser: user.getFollowing()){
+            if(!followedUser.isDeleted())
+                followers.add(userMapper.entityToDto(followedUser));
+        }
+
+        return followers;
     }
 
     @Override
