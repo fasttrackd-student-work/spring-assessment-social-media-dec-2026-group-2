@@ -54,7 +54,7 @@ public class UserController {
     }
 
     @DeleteMapping("/@{username}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @ResponseStatus(HttpStatus.OK)
     public UserResponseDto deleteUser(@PathVariable String username, @RequestBody CredentialsDto credentialsDto){
         return userService.deleteUser(username, credentialsDto);
     }
