@@ -16,6 +16,9 @@ import com.cooksys.social_media.model.TweetResponseDto;
 public interface TweetRepository extends JpaRepository<Tweet, Long> {
 
     List<Tweet> findByAuthorInAndDeletedFalseOrderByPostedDesc(Collection<User> authors);
+
+    List<Tweet> findAllByAuthorAndDeletedFalseOrderByPostedDesc(User author);
+    
     
     List<Tweet> findAllByInReplyToId(Long id);
 
