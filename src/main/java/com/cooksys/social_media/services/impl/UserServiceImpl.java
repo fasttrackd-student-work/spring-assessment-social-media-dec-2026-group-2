@@ -1,15 +1,18 @@
 package com.cooksys.social_media.services.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.cooksys.social_media.entities.Profile;
+import com.cooksys.social_media.entities.Tweet;
 import com.cooksys.social_media.entities.User;
 import com.cooksys.social_media.exceptions.BadRequestException;
 import com.cooksys.social_media.exceptions.NotAuthorizedException;
 import com.cooksys.social_media.exceptions.NotFoundException;
+import com.cooksys.social_media.mappers.TweetMapper;
 import com.cooksys.social_media.mappers.UserMapper;
 import com.cooksys.social_media.model.CredentialsDto;
 import com.cooksys.social_media.model.ProfileDto;
@@ -28,6 +31,61 @@ public class UserServiceImpl implements UserService{
     // add repository and mapper
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final TweetMapper tweetMapper;
+
+    //Helper functions
+    private boolean hasText(String s) {
+        return s != null && !s.isBlank();
+    }
+
+    private boolean hasCredentialsAndProfile(UserRequestDto userRequestDto){
+        return userRequestDto != null
+            && userRequestDto.credentials() != null
+            && userRequestDto.profile() != null
+            && hasText(userRequestDto.credentials().username()) 
+            && hasText(userRequestDto.credentials().password());
+    }
+
+    private boolean isValidForCreate(UserRequestDto userRequestDto){
+        return hasCredentialsAndProfile(userRequestDto)
+            && hasText(userRequestDto.profile().email());
+    }
+
+    private User credentialAuth(CredentialsDto credentialsDto){
+        if (credentialsDto == null
+            || !hasText(credentialsDto.username())
+            || !hasText(credentialsDto.password())) {
+            throw new BadRequestException("Username and password are required");
+        }
+
+        Optional<User> optionalUser = userRepository.findByCredentialsUsernameAndDeletedFalse(credentialsDto.username());
+        
+        if(!optionalUser.isEmpty()){
+            User user = optionalUser.get();
+            if(user.getCredentials().getPassword().equals(credentialsDto.password())){
+                return user;
+            }
+        }
+
+        throw new NotAuthorizedException("Invalid username or password"); 
+    }
+
+    private User checkAndGetActiveUser(String username){
+        Optional<User> optionalUser = userRepository.findByCredentialsUsernameAndDeletedFalse(username);
+        if(optionalUser.isEmpty()){
+            throw new NotFoundException("User doesn't exist or has been deleted");
+        }
+        
+        return optionalUser.get();
+    }
+
+    private void addActiveTweets(User author, List<TweetResponseDto> feed){
+        for(Tweet tweet: author.getTweets()){
+            if(!tweet.isDeleted()){
+                feed.add(tweetMapper.entityToResponseDto(tweet));
+            }
+        }
+    }
 
     //Helper functions
     private boolean hasText(String s) {
@@ -197,8 +255,18 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public List<TweetResponseDto> getFeed(String username) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFeed'");
+        User user = checkAndGetActiveUser(username);
+
+        List<TweetResponseDto> feed = new ArrayList<>();
+
+        addActiveTweets(user, feed);
+
+        for (User followedUser : user.getFollowing()) {
+            if(!followedUser.isDeleted())
+                addActiveTweets(followedUser, feed);
+        }
+
+        return feed;
     }
 
     @Override
@@ -215,8 +283,16 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public List<UserResponseDto> getFollowers(String username) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFollowers'");
+        List<UserResponseDto> followers = new ArrayList<>();
+
+        User user = checkAndGetActiveUser(username);
+
+        for(User followingUser: user.getFollowers()){
+            if(!followingUser.isDeleted())
+                followers.add(userMapper.entityToDto(followingUser));
+        }
+
+        return followers;
     }
 
     @Override

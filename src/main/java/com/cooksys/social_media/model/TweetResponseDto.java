@@ -11,13 +11,13 @@ public class TweetResponseDto {
   
   private int id;
 
-//  private UserResponseDto author;
+ private UserResponseDto author;
 
   private Timestamp posted;
 
   private String content;
 
-//  private TweetResponseDto inReplyTo;
+ private TweetResponseDto inReplyTo;
 
-//  private TweetResponseDto repostOf;
+ private TweetResponseDto repostOf;
 }
