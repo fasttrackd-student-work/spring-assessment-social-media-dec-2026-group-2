@@ -17,7 +17,7 @@ public interface TweetService {
 
   TweetResponseDto getTweet(Long id);
 
-  TweetResponseDto deleteTweet(Long id);
+  TweetResponseDto deleteTweet(CredentialsDto credentialsDto, Long id);
 
   void likeTweet(CredentialsDto credentialsDto, Long id);
 
