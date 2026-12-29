@@ -34,4 +34,6 @@ public interface UserService {
 
     List<UserResponseDto> getFollowering(String username);
 
+    boolean validateUsernameExists(String username);
+
 }
