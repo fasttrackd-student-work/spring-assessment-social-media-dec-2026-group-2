@@ -195,4 +195,9 @@ public class UserServiceImpl implements UserService{
         throw new UnsupportedOperationException("Unimplemented method 'getFollowering'");
     }
 
+    @Override
+    public boolean validateUsernameExists(String username) {
+        return userRepository.existsByCredentialsUsernameAndDeletedFalse(username);
+    }
+
 }
