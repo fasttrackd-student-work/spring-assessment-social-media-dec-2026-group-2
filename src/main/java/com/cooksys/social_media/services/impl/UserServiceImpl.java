@@ -263,4 +263,9 @@ public class UserServiceImpl implements UserService{
         return followers;
     }
 
+    @Override
+    public boolean validateUsernameExists(String username) {
+        return userRepository.existsByCredentialsUsernameAndDeletedFalse(username);
+    }
+
 }
