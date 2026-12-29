@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cooksys.social_media.model.HashtagDto;
+import com.cooksys.social_media.model.TweetResponseDto;
 import com.cooksys.social_media.services.HashtagService;
 
 import lombok.RequiredArgsConstructor;
@@ -24,7 +25,7 @@ public class HashtagController {
     }
 
     @GetMapping("/{label}")
-    public HashtagDto getHashtagByLabel(@PathVariable String label) {
+    public List<TweetResponseDto> getHashtagByLabel(@PathVariable String label) {
         return hashtagService.getHashtagByLabel(label);
     }
     
