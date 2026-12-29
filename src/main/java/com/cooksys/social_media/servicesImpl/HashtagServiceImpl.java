@@ -8,6 +8,9 @@ import com.cooksys.social_media.mappers.HashtagMapper;
 import com.cooksys.social_media.model.HashtagDto;
 import com.cooksys.social_media.repositories.HashtagRepository;
 import com.cooksys.social_media.services.HashtagService;
+import com.cooksys.social_media.exceptions.BadRequestException;
+import com.cooksys.social_media.exceptions.NotFoundException;
+
 
 import lombok.RequiredArgsConstructor;
 
@@ -24,7 +27,7 @@ public class HashtagServiceImpl implements HashtagService{
 
     @Override
     public HashtagDto getHashtagByLabel(String label) {
-        return hashtagMapper.entityToDto(hashtagRepository.findByLabel(label));
+        return hashtagMapper.entityToDto(hashtagRepository.findByLabel(label).orElseThrow(() -> new NotFoundException("Label not found")));
     }
 
 }
