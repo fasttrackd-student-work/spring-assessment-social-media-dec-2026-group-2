@@ -1,6 +1,7 @@
 package com.cooksys.social_media.entities;
 
 import java.sql.Timestamp;
+import java.util.HashSet;
 import java.util.Set;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -18,7 +19,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 @Table(name = "user_table")
 @Entity
@@ -43,8 +43,7 @@ public class User {
     private Timestamp joined;
 
     @OneToMany(mappedBy = "author")
-    @ToString.Exclude
-    private Set<Tweet> tweets;
+    private Set<Tweet> tweets = new HashSet<>();
 
     @ManyToMany
     @JoinTable(
@@ -52,11 +51,10 @@ public class User {
         joinColumns = @JoinColumn(name = "user_id"),
         inverseJoinColumns = @JoinColumn(name = "tweet_id")
     )
-    @ToString.Exclude
-    private Set<Tweet> likedTweets;
+    private Set<Tweet> likedTweets = new HashSet<>();
 
     @ManyToMany(mappedBy = "mentions")
-    private Set<Tweet> mentions;
+    private Set<Tweet> mentions = new HashSet<>();
 
     @ManyToMany
     @JoinTable(
@@ -64,11 +62,9 @@ public class User {
         joinColumns = @JoinColumn(name = "follower_id"),
         inverseJoinColumns = @JoinColumn(name = "following_id")
     )
-    @ToString.Exclude
-    private Set<User> following;
+    private Set<User> following = new HashSet<>();
     
     @ManyToMany(mappedBy = "following")
-    @ToString.Exclude
-    private Set<User> followers;
+    private Set<User> followers = new HashSet<>();
     
 }
