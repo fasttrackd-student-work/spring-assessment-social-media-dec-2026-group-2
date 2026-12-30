@@ -71,7 +71,6 @@ public class UserController {
         userService.unfollowUser(username, credentialsDto);
     }
 
-    // will uncomment when TweetResponseDto is added
     @GetMapping("/@{username}/feed")
     @ResponseStatus(HttpStatus.OK)
     public List<TweetResponseDto> getFeed(@PathVariable String username){
@@ -100,7 +99,7 @@ public class UserController {
     @GetMapping("/@{username}/following")
     @ResponseStatus(HttpStatus.OK)
     public List<UserResponseDto> getFollowing(@PathVariable String username){
-        return userService.getFollowing(username); // TYPO WILL FIX AFTER IN INFRA BRANCH
+        return userService.getFollowing(username);
     }
 
     

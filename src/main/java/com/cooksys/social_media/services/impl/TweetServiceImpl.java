@@ -221,10 +221,6 @@ public class TweetServiceImpl implements TweetService {
   @Override
   public TweetResponseDto createRepost(CredentialsDto credentialsDto, Long id) {
 
-    System.out.println("==============================================");
-    System.out.println("Create Repost called");
-    System.out.println("==============================================");
-    
     Credentials credentials = credentialsMapper.dtoToEntity(credentialsDto);
     User user = userRepository.findByCredentialsUsernameAndCredentialsPasswordAndDeletedFalse(credentials.getUsername(), credentials.getPassword()).orElseThrow(() -> new NotFoundException("User not found"));
     Tweet originalTweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
@@ -232,7 +228,6 @@ public class TweetServiceImpl implements TweetService {
     Tweet repost = new Tweet();
 
     repost.setAuthor(user);
-    // repost.setContent(originalTweet.getContent());
     repost.setRepostOf(originalTweet);
     repost.setMentions(List.copyOf(originalTweet.getMentions()));
     repost.setHashtags(List.copyOf(originalTweet.getHashtags()));
