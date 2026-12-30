@@ -182,6 +182,9 @@ public class TweetServiceImpl implements TweetService {
       mentions = parseRegex(content, "(?<!\\S)@([a-zA-Z0-9_]+)");
     }
 
+    newTweet.setAuthor(user);
+    newTweet.setInReplyTo(repliedToTweet);
+
     if (!(hashtags.isEmpty())) {
       for (String tag : hashtags) {
           
@@ -207,9 +210,7 @@ public class TweetServiceImpl implements TweetService {
         }
       }
 
-      newTweet.setInReplyTo(repliedToTweet);
-
-      user.getTweets().add(newTweet);
+      user.getTweets().add(newTweet); 
       userRepository.saveAndFlush(user);
 
     }
@@ -260,7 +261,12 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public List<TweetResponseDto> getDirectReplies(Long id) {
-    throw new UnsupportedOperationException("TODO");
+    Tweet tweet = tweetRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("Tweet not found")); // Checks if tweet exists
+    List<TweetResponseDto> replies = new ArrayList<>();
+    replies.addAll(tweetMapper.entitiesToResponseDtos(tweetRepository.findAllByInReplyToId(id)));
+    replies.sort((t1, t2) -> t1.getPosted().compareTo(t2.getPosted()));
+    return replies;
   }
 
   @Override
