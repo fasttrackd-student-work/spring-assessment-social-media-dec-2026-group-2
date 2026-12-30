@@ -221,6 +221,10 @@ public class TweetServiceImpl implements TweetService {
   @Override
   public TweetResponseDto createRepost(CredentialsDto credentialsDto, Long id) {
 
+    System.out.println("==============================================");
+    System.out.println("Create Repost called");
+    System.out.println("==============================================");
+    
     Credentials credentials = credentialsMapper.dtoToEntity(credentialsDto);
     User user = userRepository.findByCredentialsUsernameAndCredentialsPasswordAndDeletedFalse(credentials.getUsername(), credentials.getPassword()).orElseThrow(() -> new NotFoundException("User not found"));
     Tweet originalTweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
@@ -263,7 +267,8 @@ public class TweetServiceImpl implements TweetService {
     List<TweetResponseDto> before = new ArrayList<>();
     List<TweetResponseDto> after = new ArrayList<>();
     before.addAll(getBeforeReplyChain(target));
-    after.addAll(getAfterReplyChain(target));
+    getAfterReplyChain(target, after);
+    after.sort((t1, t2) -> t1.getPosted().compareTo(t2.getPosted()));
     contextDto.setBefore(before);
     contextDto.setAfter(after);
     return contextDto;
@@ -275,15 +280,15 @@ public class TweetServiceImpl implements TweetService {
       tweet = tweet.getInReplyTo();
       before.add(tweetMapper.entityToResponseDto(tweet));
     }
+    before.sort((t1, t2) -> t1.getPosted().compareTo(t2.getPosted()));
     return before;
   }
 
-  private List<TweetResponseDto> getAfterReplyChain(Tweet tweet) {
-    List<TweetResponseDto> after = new ArrayList<>();
+  private List<TweetResponseDto> getAfterReplyChain(Tweet tweet, List<TweetResponseDto> after) {
     List<Tweet> replies = tweetRepository.findAllByInReplyToId(tweet.getId());
     for (Tweet reply : replies) {
       after.add(tweetMapper.entityToResponseDto(reply));
-      after.addAll(getAfterReplyChain(reply));
+      getAfterReplyChain(reply, after);
     }
     return after;
   }
