@@ -15,5 +15,8 @@ public interface UserRepository extends JpaRepository<User, Long>{
 
     Optional<User> findByCredentialsUsernameAndDeletedFalse(String username);
 
-    // GET users/@{username}/feed will implement when Tweet entity is finished
+    Optional<User> findByCredentialsUsername(String username);
+    boolean existsByCredentialsUsernameAndDeletedFalse(String username);
+
+    Optional<User> findByCredentialsUsernameAndCredentialsPasswordAndDeletedFalse(String username, String password);
 }

@@ -2,6 +2,7 @@ package com.cooksys.social_media.entities;
 
 import java.sql.Timestamp;
 import java.util.Set;
+import java.util.HashSet;
 
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -35,5 +36,5 @@ public class Hashtag {
 
     @ManyToMany(mappedBy = "hashtags")
     @ToString.Exclude
-    private Set<Tweet> tweets;
+    private Set<Tweet> tweets = new HashSet<>();
 }
