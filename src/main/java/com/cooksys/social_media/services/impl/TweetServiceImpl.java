@@ -256,7 +256,37 @@ public class TweetServiceImpl implements TweetService {
 
   @Override
   public ContextDto getReplyChain(Long id) {
-    throw new UnsupportedOperationException("TODO");
+    Tweet target = tweetRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("Tweet not found")); // Checks if tweet exists
+    ContextDto contextDto = new ContextDto();
+    contextDto.setTarget(tweetMapper.entityToResponseDto(target));
+
+    List<TweetResponseDto> before = new ArrayList<>();
+    List<TweetResponseDto> after = new ArrayList<>();
+    before.addAll(getBeforeReplyChain(target));
+    after.addAll(getAfterReplyChain(target));
+    contextDto.setBefore(before);
+    contextDto.setAfter(after);
+    return contextDto;
+  }
+
+  private List<TweetResponseDto> getBeforeReplyChain(Tweet tweet) {
+    List<TweetResponseDto> before = new ArrayList<>();
+    while (tweet.getInReplyTo() != null) {
+      tweet = tweet.getInReplyTo();
+      before.add(tweetMapper.entityToResponseDto(tweet));
+    }
+    return before;
+  }
+
+  private List<TweetResponseDto> getAfterReplyChain(Tweet tweet) {
+    List<TweetResponseDto> after = new ArrayList<>();
+    List<Tweet> replies = tweetRepository.findAllByInReplyToId(tweet.getId());
+    for (Tweet reply : replies) {
+      after.add(tweetMapper.entityToResponseDto(reply));
+      after.addAll(getAfterReplyChain(reply));
+    }
+    return after;
   }
 
   @Override
