@@ -232,7 +232,6 @@ public class TweetServiceImpl implements TweetService {
     Tweet repost = new Tweet();
 
     repost.setAuthor(user);
-    // repost.setContent(originalTweet.getContent());
     repost.setRepostOf(originalTweet);
     repost.setMentions(List.copyOf(originalTweet.getMentions()));
     repost.setHashtags(List.copyOf(originalTweet.getHashtags()));
@@ -268,7 +267,8 @@ public class TweetServiceImpl implements TweetService {
     List<TweetResponseDto> before = new ArrayList<>();
     List<TweetResponseDto> after = new ArrayList<>();
     before.addAll(getBeforeReplyChain(target));
-    after.addAll(getAfterReplyChain(target));
+    getAfterReplyChain(target, after);
+    after.sort((t1, t2) -> t1.getPosted().compareTo(t2.getPosted()));
     contextDto.setBefore(before);
     contextDto.setAfter(after);
     return contextDto;
@@ -280,15 +280,15 @@ public class TweetServiceImpl implements TweetService {
       tweet = tweet.getInReplyTo();
       before.add(tweetMapper.entityToResponseDto(tweet));
     }
+    before.sort((t1, t2) -> t1.getPosted().compareTo(t2.getPosted()));
     return before;
   }
 
-  private List<TweetResponseDto> getAfterReplyChain(Tweet tweet) {
-    List<TweetResponseDto> after = new ArrayList<>();
+  private List<TweetResponseDto> getAfterReplyChain(Tweet tweet, List<TweetResponseDto> after) {
     List<Tweet> replies = tweetRepository.findAllByInReplyToId(tweet.getId());
     for (Tweet reply : replies) {
       after.add(tweetMapper.entityToResponseDto(reply));
-      after.addAll(getAfterReplyChain(reply));
+      getAfterReplyChain(reply, after);
     }
     return after;
   }
