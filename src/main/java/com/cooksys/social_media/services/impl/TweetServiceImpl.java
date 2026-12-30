@@ -77,7 +77,7 @@ public class TweetServiceImpl implements TweetService {
 
     User user = userRepository.findByCredentialsUsernameAndCredentialsPasswordAndDeletedFalse(credentials.getUsername(), credentials.getPassword()).orElseThrow(() -> new NotFoundException("User not found"));
 
-    if (tweetRequestDto.getContent().isBlank()){
+    if (tweetRequestDto.getContent() == null || tweetRequestDto.getContent().isBlank()){
       
       throw new BadRequestException("Bad Request");
     }
@@ -232,7 +232,7 @@ public class TweetServiceImpl implements TweetService {
     Tweet repost = new Tweet();
 
     repost.setAuthor(user);
-    repost.setContent(originalTweet.getContent());
+    // repost.setContent(originalTweet.getContent());
     repost.setRepostOf(originalTweet);
     repost.setMentions(List.copyOf(originalTweet.getMentions()));
     repost.setHashtags(List.copyOf(originalTweet.getHashtags()));
@@ -307,7 +307,7 @@ public class TweetServiceImpl implements TweetService {
   public List<TweetResponseDto> getDirectReposts(Long id) {
 
     Tweet tweet = tweetRepository.findByIdAndDeletedFalse(id).orElseThrow(() -> new NotFoundException("Tweet not found"));
-    List<Tweet> tweetList = tweetRepository.findAll();
+    List<Tweet> tweetList = tweetRepository.findAllByRepostOfNotNull();
     List<Tweet> directReposts = new ArrayList<>();
 
     if (!(tweetList.isEmpty())) {
